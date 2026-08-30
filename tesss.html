@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LentzxGov - Portfolio</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Konfigurasi Tema Tailwind Kustom -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            appBg: '#0f0e0d',
+            cardBg: '#171513',
+            chatBg: '#141210',
+            borderDark: '#2d2925',
+            textMuted: '#8c827a',
+            goldAccent: '#e0b878',
+          },
+          fontFamily: {
+            serif: ['Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Courier New', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- CSS Kustom -->
+  <style>
+    body {
+      background-color: #0f0e0d;
+      color: #e6e1da;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    ::-webkit-scrollbar { width: 0px; background: transparent; }
+    
+    .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .typing-dot { animation: typingBounce 1.4s infinite ease-in-out both; }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+    
+    .view-hidden { display: none !important; }
+
+    /* Splash Screen Animation */
+    #splash-screen {
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-start min-h-screen pb-24 font-sans select-none relative">
+
+  <!-- ================= SPLASH SCREEN ================= -->
+  <div id="splash-screen" class="fixed inset-0 bg-appBg z-[100] flex flex-col items-center justify-center">
+    <div class="relative flex flex-col items-center">
+      <div class="w-16 h-16 rounded-2xl bg-cardBg border border-borderDark flex items-center justify-center text-goldAccent shadow-2xl mb-4 animate-bounce">
+        <i class="fa-solid fa-terminal text-2xl"></i>
+      </div>
+      <h1 class="text-2xl font-serif font-bold text-goldAccent tracking-wide">LentzxGov</h1>
+      <p class="text-xs text-textMuted font-mono mt-1">Initializing workspace...</p>
+      
+      <!-- Loading bar -->
+      <div class="w-36 h-1 bg-[#1e1c1a] rounded-full mt-6 overflow-hidden">
+        <div class="w-full h-full bg-goldAccent animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header: Toggle Tema & Bahasa -->
+  <header class="w-full max-w-md px-4 pt-4 flex justify-end items-center gap-2">
+    <button class="p-2.5 rounded-full bg-[#1e1c1a] border border-borderDark text-goldAccent hover:bg-[#282522] transition">
+      <i class="fa-solid fa-moon text-sm"></i>
+    </button>
+    <div class="flex items-center bg-[#1e1c1a] border border-borderDark rounded-full p-1 text-xs font-semibold">
+      <button id="lang-id" class="px-3 py-1 rounded-full bg-goldAccent text-appBg transition" onclick="setLanguage('ID')">ID</button>
+      <button id="lang-en" class="px-3 py-1 rounded-full text-textMuted transition" onclick="setLanguage('EN')">EN</button>
+    </div>
+  </header>
+
+  <!-- Container Konten Utama -->
+  <main class="w-full max-w-md px-4 mt-4 flex-1 flex flex-col relative">
+
+    <!-- ================= VIEW: HOME (PROFIL & PORTOFOLIO) ================= -->
+    <div id="view-home" class="animate-fade-in space-y-6">
+      
+      <!-- Visual PROFILE.JSON -->
+      <div class="bg-cardBg border border-borderDark rounded-2xl p-5 shadow-xl font-mono text-sm relative overflow-hidden">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+          <span class="ml-auto text-xs text-[#706760]">PROFILE.JSON</span>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <p class="text-textMuted text-xs uppercase tracking-wider">HANDLE</p>
+            <p class="text-goldAccent font-bold text-base">@LentzxGov</p>
+          </div>
+          <div>
+            <p class="text-textMuted text-xs uppercase tracking-wider">ROLE</p>
+            <p class="text-white">CyberSecurity <span class="text-textMuted">/</span> UI UX</p>
+          </div>
+          <div>
+            <p class="text-textMuted text-xs uppercase tracking-wider">FOCUS</p>
+            <p class="text-[#d0c5ba]">web · bot · automation</p>
+          </div>
+          <div>
+            <p class="text-textMuted text-xs uppercase tracking-wider">STATUS</p>
+            <p class="flex items-center gap-2 text-[#4ade80] text-xs mt-1">
+              <span class="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse"></span>
+              Available for work
+            </p>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-borderDark flex justify-between items-center text-xs text-[#706760]">
+          <span>LentzxGov</span>
+          <span class="text-goldAccent">~/portfolio</span>
+        </div>
+      </div>
+
+      <!-- Judul Profil -->
+      <div class="text-center py-2">
+        <p class="text-xs tracking-widest text-textMuted uppercase mb-1" id="text-subtitle">PORTOFOLIO · KEAMANAN SIBER</p>
+        <h1 class="text-3xl font-serif font-bold text-goldAccent">LentzxGov</h1>
+        <p class="text-base text-[#38bdf8] font-medium mt-1">
+          CyberSecurity & Design UI X<span class="animate-pulse">|</span>
+        </p>
+        <p class="text-xs text-[#a3988e] mt-3 leading-relaxed max-w-sm mx-auto" id="text-desc">
+          Saya merancang dan mengamankan produk digital — memadukan penetration testing, UI/UX, dan otomasi menjadi alat yang terasa mudah.
+        </p>
+      </div>
+
+      <!-- Kartu Informasi -->
+      <div class="space-y-4">
+        <div class="bg-cardBg border border-borderDark rounded-xl p-4 shadow-md">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="p-2 rounded-lg bg-[#25211c] text-goldAccent">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="font-semibold text-sm" id="title-about">Siapa Saya</h3>
+          </div>
+          <p class="text-xs text-[#a3988e] leading-relaxed">
+            Known as <strong class="text-white">LentzxGov</strong> — a CyberSecurity professional and UI UX designer with deep expertise in security research, penetration testing, and crafting modern digital interfaces.
+          </p>
+        </div>
+
+        <div class="bg-cardBg border border-borderDark rounded-xl p-4 shadow-md">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="p-2 rounded-lg bg-[#25211c] text-goldAccent">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3 class="font-semibold text-sm" id="title-do">Apa yang Saya Lakukan</h3>
+          </div>
+          <p class="text-xs text-[#a3988e] leading-relaxed">
+            From vulnerability assessment and security auditing to designing sleek, user-centric interfaces — I bridge the gap between cybersecurity and design.
+          </p>
+        </div>
+
+        <div class="bg-cardBg border border-borderDark rounded-xl p-4 shadow-md">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="p-2 rounded-lg bg-[#25211c] text-goldAccent">
+              <i class="fa-solid fa-compass"></i>
+            </div>
+            <h3 class="font-semibold text-sm" id="title-mission">Misi Saya</h3>
+          </div>
+          <p class="text-xs text-[#a3988e] leading-relaxed">
+            Empowering the digital world with tools and interfaces that are both beautiful and secure. I believe great design should never come at the cost of safety.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW: CHAT AI ================= -->
+    <div id="view-chat" class="view-hidden h-[75vh] flex flex-col bg-chatBg border border-borderDark rounded-2xl overflow-hidden shadow-2xl animate-fade-in">
+      
+      <!-- Header Chat -->
+      <div class="px-4 py-3 bg-[#1c1916] border-b border-borderDark flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2 rounded-lg bg-[#29241f] text-goldAccent">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div>
+            <h2 class="font-semibold text-sm text-white">Chat With AI</h2>
+            <p class="text-[11px] text-textMuted">Claude AI</p>
+          </div>
+        </div>
+        <button onclick="switchTab('home')" class="flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg bg-[#25211c] border border-[#332f2b] text-[#c0b5aa] hover:text-white transition">
+          <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <!-- Area Pesan -->
+      <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4"></div>
+
+      <!-- Indikator Loading -->
+      <div id="typing-indicator" class="hidden px-4 pb-4">
+        <div class="flex flex-col items-start">
+          <div class="bg-[#1e1b18] border border-[#2a2622] text-goldAccent px-4 py-2.5 rounded-2xl rounded-bl-none text-xs flex items-center gap-2">
+            <span class="flex gap-1">
+              <span class="w-1.5 h-1.5 bg-goldAccent rounded-full typing-dot"></span>
+              <span class="w-1.5 h-1.5 bg-goldAccent rounded-full typing-dot"></span>
+              <span class="w-1.5 h-1.5 bg-goldAccent rounded-full typing-dot"></span>
+            </span>
+            <span class="text-[#a3988e] text-[11px]">Claude sedang berpikir...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Chat -->
+      <form id="chat-form" class="p-3 bg-[#1c1916] border-t border-borderDark flex items-center gap-2">
+        <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off" class="flex-1 bg-[#121110] border border-borderDark rounded-xl px-4 py-2.5 text-xs text-white placeholder-[#605750] focus:outline-none focus:border-goldAccent transition" required />
+        <button type="submit" id="btn-send" class="p-2.5 rounded-xl bg-goldAccent text-appBg hover:bg-[#d0a767] transition disabled:opacity-50 flex items-center justify-center w-10 h-10">
+          <i class="fa-solid fa-paper-plane text-sm"></i>
+        </button>
+      </form>
+    </div>
+
+  </main>
+
+  <!-- ================= FLOATING BOTTOM NAVIGATION (HANYA HOME & KOMENTAR) ================= -->
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-cardBg/90 backdrop-blur-md border border-borderDark rounded-full px-5 py-2 flex items-center gap-6 shadow-2xl z-50">
+    <button onclick="switchTab('home')" id="nav-home" class="nav-btn p-3 rounded-full bg-goldAccent text-appBg transition flex items-center justify-center">
+      <i class="fa-solid fa-house text-base"></i>
+    </button>
+    <button onclick="switchTab('chat')" id="nav-chat" class="nav-btn p-3 rounded-full text-textMuted hover:text-white transition flex items-center justify-center">
+      <i class="fa-solid fa-comment-dots text-base"></i>
+    </button>
+  </nav>
+
+  <!-- JavaScript Logika -->
+  <script>
+    // --- 1. Splash Screen Timeout ---
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('splash-screen');
+        if (splash) {
+          splash.classList.add('fade-out');
+          setTimeout(() => splash.remove(), 600);
+        }
+      }, 1200);
+    });
+
+    // --- 2. Navigasi Tab (Home & Chat) ---
+    function switchTab(tabId) {
+      document.getElementById('view-home').classList.add('view-hidden');
+      document.getElementById('view-chat').classList.add('view-hidden');
+      
+      document.getElementById('view-' + tabId).classList.remove('view-hidden');
+      
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-goldAccent', 'text-appBg');
+        btn.classList.add('text-textMuted');
+      });
+
+      const activeBtn = document.getElementById('nav-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-goldAccent', 'text-appBg');
+        activeBtn.classList.remove('text-textMuted');
+      }
+    }
+
+    // --- 3. Bahasa Switcher ---
+    function setLanguage(lang) {
+      const btnId = document.getElementById('lang-id');
+      const btnEn = document.getElementById('lang-en');
+      
+      if (lang === 'ID') {
+        btnId.classList.replace('text-textMuted', 'bg-goldAccent');
+        btnId.classList.add('text-appBg');
+        btnEn.classList.replace('bg-goldAccent', 'text-textMuted');
+        btnEn.classList.remove('text-appBg');
+        
+        document.getElementById('text-subtitle').innerText = 'PORTOFOLIO · KEAMANAN SIBER';
+        document.getElementById('text-desc').innerText = 'Saya merancang dan mengamankan produk digital — memadukan penetration testing, UI/UX, dan otomasi menjadi alat yang terasa mudah.';
+        document.getElementById('title-about').innerText = 'Siapa Saya';
+        document.getElementById('title-do').innerText = 'Apa yang Saya Lakukan';
+        document.getElementById('title-mission').innerText = 'Misi Saya';
+      } else {
+        btnEn.classList.replace('text-textMuted', 'bg-goldAccent');
+        btnEn.classList.add('text-appBg');
+        btnId.classList.replace('bg-goldAccent', 'text-textMuted');
+        btnId.classList.remove('text-appBg');
+        
+        document.getElementById('text-subtitle').innerText = 'PORTFOLIO · CYBERSECURITY';
+        document.getElementById('text-desc').innerText = 'I design and secure digital products — blending penetration testing, UI/UX, and automation into seamless tools.';
+        document.getElementById('title-about').innerText = 'About Me';
+        document.getElementById('title-do').innerText = 'What I Do';
+        document.getElementById('title-mission').innerText = 'My Mission';
+      }
+    }
+
+    // --- 4. Integrasi Chat AI Claude ---
+    const AI_MODELS = {
+      claude: {
+        endpoint: 'https://api-faa.my.id/faa/claude-ai',
+        paramName: 'text',
+        parseResponse: (data) => {
+          if (data?.status === true && data?.result) return data.result;
+          throw new Error('Invalid response from Claude AI');
+        }
+      }
+    };
+
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+    const typingIndicator = document.getElementById('typing-indicator');
+    const btnSend = document.getElementById('btn-send');
+
+    function getTimeString() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function addMessageToDOM(text, sender) {
+      const timeStr = getTimeString();
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `flex flex-col animate-fade-in ${sender === 'user' ? 'items-end' : 'items-start'}`;
+      
+      const html = `
+        <span class="text-[10px] text-[#706760] mb-1 px-1">
+          ${sender === 'user' ? 'You ' + timeStr : 'Claude ' + timeStr}
+        </span>
+        <div class="max-w-[80%] px-4 py-2.5 rounded-2xl text-xs leading-relaxed ${
+          sender === 'user'
+            ? 'bg-[#2a241e] text-[#f0e6dc] rounded-br-none border border-[#3d342b]'
+            : 'bg-[#1e1b18] text-[#d8cebe] rounded-bl-none border border-[#2a2622]'
+        }">
+          ${text}
+        </div>
+      `;
+      
+      msgDiv.innerHTML = html;
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const userText = chatInput.value.trim();
+      if (!userText) return;
+
+      chatInput.value = '';
+      chatInput.disabled = true;
+      btnSend.disabled = true;
+
+      addMessageToDOM(userText, 'user');
+      typingIndicator.classList.remove('hidden');
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      try {
+        const url = `${AI_MODELS.claude.endpoint}?${AI_MODELS.claude.paramName}=${encodeURIComponent(userText)}`;
+        const response = await fetch(url);
+        const data = await response.json();
+        const replyText = AI_MODELS.claude.parseResponse(data);
+        
+        typingIndicator.classList.add('hidden');
+        addMessageToDOM(replyText, 'ai');
+      } catch (error) {
+        typingIndicator.classList.add('hidden');
+        addMessageToDOM('Maaf, terjadi kendala saat menghubungkan ke Claude AI.', 'ai');
+      } finally {
+        chatInput.disabled = false;
+        btnSend.disabled = false;
+        chatInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
