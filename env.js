@@ -1,0 +1,7 @@
+const ENV_CONFIG = {
+  TELEGRAM_BOT_TOKEN: "ISI_TOKEN_BOT_TELEGRAM_KAMU",
+  TELEGRAM_CHAT_ID: "ISI_ID_ADMIN_TELEGRAM_KAMU",
+  CLAUDE_AI_API_URL: "https://api-faa.my.id/faa/claude-ai"
+};
+
+window.ENV_CONFIG = ENV_CONFIG;
